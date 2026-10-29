@@ -2,6 +2,7 @@ plugins {
 	id 'java'
 	alias(libs.plugins.spring.boot)
 	alias(libs.plugins.spring.dependency)
+	id 'jacoco'
 	id 'checkstyle'
 	id 'pmd'
 	alias(libs.plugins.spotbugs)
@@ -21,6 +22,10 @@ wrapper {
 	gradleVersion = libs.versions.gradle.get()
 }
 
+jacoco {
+	toolVersion = libs.versions.jacoco.get()
+}
+
 checkstyle {
     toolVersion = libs.versions.checkstyle.get()
 }
@@ -38,6 +43,37 @@ dependencies {
 	implementation libs.spring.gateway
 	implementation libs.spring.eureka.client
 	implementation libs.spring.actuator
+
+	testImplementation libs.spring.boot.test
+	testImplementation libs.spring.security.test
+	testImplementation libs.reactor.test
+}
+
+test {
+	systemProperty 'spring.profiles.active', 'test'
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+	finalizedBy jacocoTestReport
+}
+
+jacocoTestReport {
+	dependsOn test
+	reports {
+		xml.required = true
+		csv.required = true
+		html.outputLocation = layout.buildDirectory.dir('jacocoHtml')
+	}
+	afterEvaluate {
+		classDirectories.setFrom(
+			files(classDirectories.files.collect {
+				fileTree(dir: it, exclude: [
+					'**/config/**'
+				])
+			})
+		)
+	}
 }
 
 tasks.withType(Checkstyle) {

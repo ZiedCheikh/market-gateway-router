@@ -6,8 +6,12 @@ import org.springframework.cloud.gateway.route.builder.PredicateSpec;
 
 import java.util.function.Function;
 
-import static org.springframework.http.HttpMethod.*;
-import static tu.startup.market.gateway.web.router.routes.Constant.*;
+import static org.springframework.http.HttpMethod.GET;
+import static org.springframework.http.HttpMethod.POST;
+import static org.springframework.http.HttpMethod.PUT;
+import static tu.startup.market.gateway.web.router.routes.Constant.API_MARKET_SALES_BASE_URI;
+import static tu.startup.market.gateway.web.router.routes.Constant.GATEWAY_MARKET_SALES_BASE_URI;
+
 
 public class SaleRoute {
 

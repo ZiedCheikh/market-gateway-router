@@ -15,6 +15,18 @@
 		<exclude name="UnitTestAssertionsShouldIncludeMessage" />
 	</rule>
 
+	<rule ref="category/java/bestpractices.xml/UnitTestContainsTooManyAsserts">
+		<properties>
+			<property name="maximumAsserts" value="10" />
+		</properties>
+	</rule>
+
+	<rule ref="category/java/codestyle.xml/TooManyStaticImports">
+		<properties>
+			<property name="maximumStaticImports" value="15" />
+		</properties>
+	</rule>
+
 	<rule ref="category/java/codestyle.xml">
 		<exclude name="AtLeastOneConstructor"/>
 		<exclude name="CommentDefaultAccessModifier"/>

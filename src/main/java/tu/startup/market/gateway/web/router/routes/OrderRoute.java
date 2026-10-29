@@ -9,7 +9,10 @@ import java.util.function.Function;
 import static org.springframework.http.HttpHeaders.COOKIE;
 import static org.springframework.http.HttpMethod.GET;
 import static org.springframework.http.HttpMethod.POST;
-import static tu.startup.market.gateway.web.router.routes.Constant.*;
+import static tu.startup.market.gateway.web.router.routes.Constant.API_MARKET_ORDERS_BASE_URI;
+import static tu.startup.market.gateway.web.router.routes.Constant.GATEWAY_MARKET_ORDERS_BASE_URI;
+import static tu.startup.market.gateway.web.router.routes.Constant.LB_MARKET_ORDERS_URI;
+
 
 public class OrderRoute {
 

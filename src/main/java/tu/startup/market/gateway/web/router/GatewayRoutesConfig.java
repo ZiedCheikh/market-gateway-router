@@ -6,7 +6,11 @@ import org.springframework.cloud.gateway.route.builder.RouteLocatorBuilder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import tu.startup.market.gateway.filter.AuthorizationHeaderFilter;
-import tu.startup.market.gateway.web.router.routes.*;
+import tu.startup.market.gateway.web.router.routes.DiscoveryRoute;
+import tu.startup.market.gateway.web.router.routes.OrderRoute;
+import tu.startup.market.gateway.web.router.routes.PortalRoute;
+import tu.startup.market.gateway.web.router.routes.SaleRoute;
+
 
 @Configuration
 public class GatewayRoutesConfig {

@@ -11,13 +11,13 @@ import org.springframework.http.MediaType;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.http.server.reactive.ServerHttpResponse;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.jwt.JwtException;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 import tu.startup.market.gateway.service.JwtService;
 
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -58,18 +58,20 @@ public class AuthorizationHeaderFilter extends AbstractGatewayFilterFactory<Auth
     }
 
     private List<String> getAuthorities(final String jwt) {
-        final List<String> returnValue = new ArrayList<>();
+        List<String> authorities = List.of();
         try {
             final Jwt parsedToken = jwtService.decodeJwt(jwt);
-            @SuppressWarnings("unchecked")
-            final List<String> scopes = (List<String>) parsedToken.getClaims().get("scope");
-            for (final String scope : scopes) {
-                returnValue.add(scope);
+            final Object scopeClaim = parsedToken.getClaims().get("scope");
+            if (scopeClaim instanceof List<?> scopes) {
+                authorities = scopes.stream()
+                        .filter(String.class::isInstance)
+                        .map(String.class::cast)
+                        .toList();
             }
-        } catch (Exception ex) {
-            log.error(ex.getMessage());
+        } catch (JwtException ex) {
+            log.warn("Unable to decode JWT: {}", ex.getMessage());
         }
-        return returnValue;
+        return authorities;
     }
 
     private Mono<Void> onError(final ServerWebExchange exchange, final String error, final HttpStatus httpStatus) {
